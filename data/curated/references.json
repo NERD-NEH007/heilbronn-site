@@ -232,6 +232,36 @@
    "id": "10.5281/zenodo.24865651",
    "url": "https://doi.org/10.5281/zenodo.24865651",
    "title": "E. Hendren, Ten points in a disk: a proof of optimality for Heilbronn's problem, Zenodo (December 2026)"
+  },
+  "hendren-2026-convex9": {
+   "kind": "doi",
+   "id": "10.5281/zenodo.24868606",
+   "url": "https://doi.org/10.5281/zenodo.24868606",
+   "title": "E. Hendren, Nine points and their convex hull: a proof of optimality for Heilbronn's problem, Zenodo (December 2026)"
+  },
+  "hendren-2026-convex9-data": {
+   "kind": "doi",
+   "id": "10.5281/zenodo.24868546",
+   "url": "https://doi.org/10.5281/zenodo.24868546",
+   "title": "E. Hendren, Verification package for \"Nine points and their convex hull: a proof of optimality for Heilbronn's problem\", Zenodo dataset (December 2026)"
+  },
+  "hendren-2026-convex10": {
+   "kind": "doi",
+   "id": "10.5281/zenodo.24867190",
+   "url": "https://doi.org/10.5281/zenodo.24867190",
+   "title": "E. Hendren, Ten points and their convex hull: a proof of optimality for Heilbronn's problem, Zenodo (December 2026)"
+  },
+  "hendren-2026-convex11": {
+   "kind": "doi",
+   "id": "10.5281/zenodo.24883591",
+   "url": "https://doi.org/10.5281/zenodo.24883591",
+   "title": "E. Hendren, Eleven points and their convex hull: a proof of optimality for Heilbronn's problem, Zenodo (December 2026)"
+  },
+  "hendren-2026-convex11-data": {
+   "kind": "doi",
+   "id": "10.5281/zenodo.24883557",
+   "url": "https://doi.org/10.5281/zenodo.24883557",
+   "title": "E. Hendren, Verification package for \"Eleven points and their convex hull: a proof of optimality for Heilbronn's problem\", Zenodo dataset (December 2026)"
   }
  },
  "by_config": {
@@ -389,6 +419,17 @@
   "circle/16": [
    "friedman-circles",
    "mathworld-heilbronn"
+  ],
+  "convex/9": [
+   "hendren-2026-convex9",
+   "hendren-2026-convex9-data"
+  ],
+  "convex/10": [
+   "hendren-2026-convex10"
+  ],
+  "convex/11": [
+   "hendren-2026-convex11",
+   "hendren-2026-convex11-data"
   ]
  },
  "proofs": {
@@ -408,7 +449,10 @@
   "circle/8": "hendren-2026-disk8",
   "circle/9": "hendren-2026-disk9",
   "circle/10": "hendren-2026-disk10",
-  "circle/4": "hendren-2026-disk8"
+  "circle/4": "hendren-2026-disk8",
+  "convex/9": "hendren-2026-convex9",
+  "convex/10": "hendren-2026-convex10",
+  "convex/11": "hendren-2026-convex11"
  },
  "numerical": {
   "square/9": "sudermann-merx-2026-square",

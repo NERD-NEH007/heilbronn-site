@@ -966,7 +966,10 @@
    "name": "David Cantrell",
    "date": "June 2007"
   },
-  "proved": null,
+  "proved": {
+   "name": "Ethan Hendren",
+   "date": "December 2026"
+  },
   "trivial": false,
   "symmetry": "2-fold symmetry",
   "notes": []
@@ -979,7 +982,10 @@
    "name": "David Cantrell",
    "date": "June 2007"
   },
-  "proved": null,
+  "proved": {
+   "name": "Ethan Hendren",
+   "date": "December 2026"
+  },
   "trivial": false,
   "symmetry": "2-fold dihedral symmetry",
   "notes": []
@@ -992,7 +998,10 @@
    "name": "David Cantrell",
    "date": "June 2007"
   },
-  "proved": null,
+  "proved": {
+   "name": "Ethan Hendren",
+   "date": "December 2026"
+  },
   "trivial": false,
   "symmetry": "2-fold symmetry",
   "notes": []

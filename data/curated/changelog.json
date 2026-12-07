@@ -339,12 +339,20 @@
   {
    "date": "2026-09-15",
    "text": "value identified as the smallest positive root of 9088A⁴ − 4928A³ + 708A² − 44A + 1 = 0.051993071522943… (this site, from the symmetry-reduced tie system)"
+  },
+  {
+   "date": "2026-12-07",
+   "text": "computer-assisted proof of optimality by Ethan Hendren: the known configuration (David Cantrell, June 2007) is optimal and unique up to affine maps, with value the root of 9088x^4 - 4928x^3 + 708x^2 - 44x + 1 (0.0519930715229431952...); exact certificates with a one-command replay; AI-assisted, and so far replayed only by its author"
   }
  ],
  "convex/9": [
   {
    "date": "2026-09-15",
    "text": "coordinates replaced by the exact tie-system solution (30 decimals); value identified as the smallest positive root of 4636072741330A¹⁴ + 1774549666005A¹³ − 1233481443979A¹² − 1367692325626A¹¹ − 694825007492A¹⁰ + 38268929375A⁹ + 102061390459A⁸ + 123696372A⁷ − 5255868622A⁶ + 66844595A⁵ + 131075035A⁴ − 8755802A³ − 171936A² − 24711A + 2645 = 0.064064752307941… (this site, from the symmetry-reduced tie system)"
+  },
+  {
+   "date": "2026-12-07",
+   "text": "computer-assisted proof of optimality by Ethan Hendren: the known configuration (David Cantrell, June 2007) is optimal and unique up to affine maps, with value a root of an irreducible polynomial of degree 14 (0.0640647523079416997...); exact sign-word and certificate checks with a one-command replay, building on T. Stead's Lean-verified n = 8 value; AI-assisted, and so far replayed only by its author"
   }
  ],
  "square/9": [
@@ -361,6 +369,12 @@
   {
    "date": "2026-11-23",
    "text": "computer-assisted proof of optimality by Ethan Hendren: the known configuration (David Cantrell, June 2007) is optimal and unique up to symmetry, with value 0.0433767406780570017601...; an affine normalization to eight contact families, an exact cell-graph search and exactly checked certificates, with a certified second-order basin around the optimum; every split and closure, 16,166 shards and 92,003,233 closures, is replayed in exact arithmetic by a separate checker that does not use the search code; trace, checker and release receipt archived on Zenodo; AI-assisted, and so far replayed only by its author"
+  }
+ ],
+ "convex/11": [
+  {
+   "date": "2026-12-07",
+   "text": "computer-assisted proof of optimality by Ethan Hendren: the known configuration (David Cantrell, June 2007) is optimal and unique up to affine maps, with value 2/47; exact certificates with a one-command replay; AI-assisted, and so far replayed only by its author"
   }
  ]
 }
