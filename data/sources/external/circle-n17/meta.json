@@ -1,5 +1,5 @@
 {
- "ref": "this site's search campaign, December 2026: circle campaign (search/fastheil.py disk polish)",
- "credit": "Tej Stead, December 2026",
- "note": "Found by this site's search: symmetric polygon-plus-ring seeds, insertion from n − 1 and basin hopping, trust-region SLP polish. Coordinates are the double-precision optimum, truncated toward zero."
+ "ref": "Ethan Hendren, numerical search, December 2026",
+ "credit": "Ethan Hendren, December 2026",
+ "note": "Found by numerical search; coordinates are the polished double-precision optimum, scaled into the unit disk, truncated toward zero (20 decimals) and checked exactly inside the disk."
 }
