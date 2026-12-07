@@ -1,0 +1,5 @@
+{
+ "ref": "Ethan Hendren, numerical search, December 2026",
+ "credit": "Ethan Hendren, December 2026",
+ "note": "Found by numerical search; coordinates are the polished double-precision optimum, scaled into the unit disk, truncated toward zero (20 decimals) and checked exactly inside the disk."
+}
