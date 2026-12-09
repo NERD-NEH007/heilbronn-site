@@ -1,5 +1,5 @@
 {
- "ref": "Heilbronn-Qwen-Lab re-attack campaign 2026-12-08 (16-worker arm; winner at trial 8973; seed 97094, Intel Arc B580 OpenCL dense screen + CPU local search), head-seeded from the current canonical configuration.",
+ "ref": "Heilbronn-Qwen-Lab automated hopper campaign 2026-12-08/09 (self-driving controller: stagnation kills, incumbent chaining, basin hopping; 2-worker arm, OpenCL explore, perturbed-head restart sigma 0.1, seed 97227), certified vs the current main with cert.sh.",
  "credit": "Henri Roeck, December 2026",
- "note": "Beats the current main by 0.36827%; exact-verified with the lab verifier (rational arithmetic, all triples) and scripts/check_submission.py."
+ "note": "Beats the current main by exactly one double-ULP (1.1e-19, 1.5e-14%); found by unattended basin-hopping search. Exact-verified with the lab verifier (rational arithmetic, all triples)."
 }
