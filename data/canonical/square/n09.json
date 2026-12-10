@@ -51,13 +51,16 @@
   "exact_decimal": "0.0548759991708967089728109971022935630631548961",
   "exact_mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mfrac><mrow><mrow><mrow><mn>9</mn><msqrt><mn>65</mn></msqrt></mrow><mo>−</mo><mn>55</mn></mrow></mrow><mrow><mn>320</mn></mrow></mfrac></math>"
  },
- "status": "numerical",
+ "status": "proven",
  "credit": {
   "found": {
    "name": "F. Comellas and J. Yebra",
    "date": "December 2001"
   },
-  "proved": null,
+  "proved": {
+   "name": "The-Anh Vu-Le",
+   "date": "November 2026"
+  },
   "trivial": false,
   "numerical": {
    "name": "Nathan Sudermann-Merx",
@@ -65,9 +68,9 @@
   }
  },
  "proof": {
-  "id": "sudermann-merx-2026-square",
-  "title": "N. Sudermann-Merx, From global optimization to exact coordinates: Heilbronn's triangle problem on the unit square using mixed-integer nonlinear optimization, arXiv:2603.11107 v3 (October 2026)",
-  "url": "https://arxiv.org/abs/2603.11107v3"
+  "id": "vu-le-2026-lean-square9",
+  "title": "T.-A. Vu-Le, Heilbronn's triangle problem in the unit square, proved in Lean 4 with mathlib (November 2026), github.com/vltanh/lean4-heilbronn; Palomar registry PALOMAR-2026-11-20-000006",
+  "url": "https://github.com/vltanh/lean4-heilbronn"
  },
  "coordinates_source": {
   "kind": "paper",
@@ -90,12 +93,26 @@
    "text": "status changed from proven to numerically optimal: the solver certificate (arXiv:2603.11107) holds within floating-point tolerances, and the paper states that no rigorous optimality proof is known"
   },
   {
+   "date": "2026-11-10",
+   "text": "exact-arithmetic proof of optimality posted by Tyler Satchel Orden: a reduction to three search domains (reproving Theorem 1 of arXiv:2603.11107) and 136,050,290 branch-and-bound leaf certificates, checked in exact integer arithmetic by three separately written checkers (two share a driver part, one shares no code), plus an exactly checked local lemma near the Comellas–Yebra configuration, show H(9) = (9√65 − 55)/320 with that configuration unique up to symmetry; AI-assisted, unrefereed, and so far checked only by its author"
+  },
+  {
    "date": "2026-11-13",
    "text": "computer-assisted proof of optimality posted by Ethan Hendren: an exact-arithmetic branch and bound (LP bounds verified in exact integer arithmetic, neighbourhood of the optimum closed by an interval-arithmetic certificate) shows H(9) = (9√65 − 55)/320 with the Comellas–Yebra configuration unique up to symmetry; AI-assisted and not yet independently verified, so the entry stays numerically optimal"
+  },
+  {
+   "date": "2026-11-20",
+   "text": "formal proof by The-Anh Vu-Le in Lean 4 with mathlib, by a different method: H(9) = (9√65 − 55)/320, attained only by the Comellas–Yebra configuration up to the symmetries of the square, with every certificate checked by Lean's kernel and resting on the three standard axioms alone; registered in Palomar as PALOMAR-2026-11-20-000006"
+  },
+  {
+   "date": "2026-12",
+   "text": "status changed from numerically optimal to proven: three independent proofs (Orden, Hendren, and Vu-Le's machine-checked Lean formalization)"
   }
  ],
  "references": [
   "sudermann-merx-2026-square",
+  "vu-le-2026-lean-square9",
+  "orden-2026-square9",
   "hendren-2026-square9",
   "chen-gpgpu-2016",
   "comellas-yebra-2002",
