@@ -22,24 +22,22 @@ stored configuration's exact value at relative 1e-20 — the build fails if
 any sample falls short.
 """
 
-import itertools
+from decimal import Context, Decimal
 from fractions import Fraction
 
 import sympy as sp
 
-from .vendor.verify_exact import triangle_area, convex_hull
+from .verify_exact import convex_hull, polygon_area, scan_triangles
 
 DIGITS = 30
 VERIFY_REL = Fraction(1, 10 ** 20)
 
 
 def _dec(v):
-    """Exact sympy number -> 30-decimal string (round-half-even at 30)."""
+    """Exact sympy number -> decimal string, 30 significant digits
+    (round-half-even)."""
     s = sp.Float(sp.N(v, DIGITS + 10), DIGITS + 10)
-    from decimal import Decimal, Context
-    d = Context(prec=DIGITS).create_decimal(Decimal(str(s)))
-    out = format(d, "f")
-    return out
+    return format(Context(prec=DIGITS).create_decimal(Decimal(str(s))), "f")
 
 
 def _sq3_family():
@@ -151,15 +149,15 @@ def _cv7_family():
             (x1, y1) = pts[order[i]]
             (x2, y2) = pts[order[(i + 1) % 6]]
             acc += x1 * y2 - x2 * y1
-        return sp.simplify(sp.Abs(acc) / 2)
+        return sp.Abs(acc) / 2
 
     h0 = hex_hull_area(hi)          # stored member is s = 2/sqrt(3)
     ss = [hi + sp.Rational(k, 64) * (lo - hi) for k in range(65)]
     samples = []
     for s in ss:
         k = sp.sqrt(h0 / hex_hull_area(s))
-        samples.append([(sp.simplify(k * x), sp.simplify(k * y))
-                        for (x, y) in member(s)])
+        # left unsimplified: only ever evaluated numerically (see _dec)
+        samples.append([(k * x, k * y) for (x, y) in member(s)])
     return {
         "samples": samples,
         "moving": [0, 1, 2, 3, 4, 5],
@@ -185,19 +183,11 @@ FAMILY_BUILDERS = {
 
 
 def _exact_value(variant, pts_frac):
-    n = len(pts_frac)
-    m = min(triangle_area(*(pts_frac[i] for i in t))
-            for t in itertools.combinations(range(n), 3))
-    if variant != "convex":
-        return m
-    hull = convex_hull([(float(x), float(y)) for x, y in pts_frac])
-    idx = {(float(x), float(y)): (x, y) for x, y in pts_frac}
-    acc = Fraction(0)
-    for i in range(len(hull)):
-        (x1, y1) = idx[tuple(hull[i])]
-        (x2, y2) = idx[tuple(hull[(i + 1) % len(hull)])]
-        acc += x1 * y2 - x2 * y1
-    return m / (abs(acc) / 2)
+    """Minimal triangle area, over the hull area for the convex variant.
+    Only ever compared between members of one family, so the fixed
+    containers' constant normalization is left out."""
+    m = scan_triangles(pts_frac)[0]
+    return m / polygon_area(convex_hull(pts_frac)) if variant == "convex" else m
 
 
 def generate(variant, n, doc):

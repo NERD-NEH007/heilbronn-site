@@ -5,7 +5,7 @@ arXiv:2603.11107 (square n=5..12, 16) and arXiv:2607.15021
 (triangle n=5..7) by N. Sudermann-Merx, including the previously
 unpublished exact forms of Comellas-Yebra (n=10, 12), Goldberg
 (n=11) and Beyleveld (n=16). Emitted as 30-decimal truncated
-literals by scripts/import_papers.py and re-verified exactly.
+literals and re-verified exactly.
 
 Circle n=14: H. Yang, "Heilbronn's triangle problem in the disk: a
 certified n = 14 construction, with a census for 7 <= n <= 16", Zenodo

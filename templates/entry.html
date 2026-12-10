@@ -11,28 +11,30 @@
   </span>
 </nav>
 
-<h1>{{ variant_title }}, n = {{ n }} <span class="badge badge-{{ status }}">{{ status_labels.get(status, status) }}</span></h1>
+<h1>{{ variant_title }}, n = {{ n }} <span class="badge badge-{{ doc.status }}">{{ badge_labels[doc.status] }}</span></h1>
 
 <div class="value-block">
-{% if exact_decimal %}
+{# Circle polynomials describe πA: A itself is transcendental. #}
+{% set over_pi = slug == "circle" %}
+{% if val.exact_decimal %}
   <div class="value-main">A =
-    {% if exact_mathml %}{{ exact_mathml | safe }}
-    {% elif exact_display %}<span class="exact-form">{{ exact_display }}</span>
-    {% elif poly_mathml %}{% if poly_over_pi %}r / π, where r is {% endif %}the {{ poly_which or "real" }} root of {{ poly_mathml | safe }}
-    {% else %}{% if poly_over_pi %}r / π, where r is {% endif %}the {{ poly_which or "real" }} root of <span class="poly">{{ poly }}</span>{% endif %}
+    {% if val.exact_mathml %}{{ val.exact_mathml | safe }}
+    {% elif val.exact_display %}<span class="exact-form">{{ val.exact_display }}</span>
+    {% else %}{% if over_pi %}r / π, where r is {% endif %}the {{ exact_poly.which or "real" }} root of {% if val.poly_mathml %}{{ val.poly_mathml | safe }}{% else %}<span class="poly">{{ poly }}</span>{% endif %}
+    {% endif %}
   </div>
-  <div class="value-dec">= <span class="digits">{{ exact_decimal }}</span>…</div>
-  {% if poly_mathml and (exact_mathml or exact_display) %}
-  <div class="value-poly">{% if poly_over_pi %}πA is a {% endif %}root of {{ poly_mathml | safe }}{% if poly_note %} — {{ poly_note }}{% endif %}</div>
-  {% elif poly and poly_note %}
-  <div class="value-poly">{{ poly_note }}</div>
+  <div class="value-dec">= <span class="digits">{{ val.exact_decimal }}</span>…</div>
+  {% if val.poly_mathml and (val.exact_mathml or val.exact_display) %}
+  <div class="value-poly">{% if over_pi %}πA is a {% endif %}root of {{ val.poly_mathml | safe }}{% if exact_poly.note %} — {{ exact_poly.note }}{% endif %}</div>
+  {% elif poly and exact_poly.note %}
+  <div class="value-poly">{{ exact_poly.note }}</div>
   {% endif %}
-{% elif value_full %}
+{% elif val.decimal %}
   <div class="value-main">A = <span class="digits">{{ value_head }}</span></div>
   <details class="value-more">
     <summary>full precision</summary>
     <p>Exact value of the published coordinate literals:
-    <code>{{ value_full }}</code></p>
+    <code>{{ val.decimal }}</code></p>
   </details>
 {% else %}
   <div class="value-main">A = <span class="digits">{{ value_short }}</span>
@@ -53,12 +55,10 @@
       <button class="chip chip-all" data-cc="all">all</button>
     </div>
     {% endif %}
-    {% if sym_controls %}
+    {% if has_symmetry_elements %}
     <div class="ctl-group" data-role="sym">
       <span class="ctl-label">Symmetry</span>
-      {% for s in sym_controls %}
-      <button class="chip sym-chip" data-sym="{{ s.key }}">{{ s.label }}</button>
-      {% endfor %}
+      <button class="chip sym-chip" data-sym="axes">show symmetry elements</button>
     </div>
     {% endif %}
   </div>
@@ -150,19 +150,27 @@
   <ul class="provenance">
     {% for line in provenance %}<li>{{ line | safe }}</li>{% endfor %}
   </ul>
-  {% if changelog %}
+  {% if doc.changelog %}
   <h3>Record history</h3>
   <ul class="changelog">
-    {% for e in changelog %}<li><span class="cl-date">{{ e.date }}</span> {{ e.text }}</li>{% endfor %}
+    {% for e in doc.changelog %}<li><span class="cl-date">{{ e.date }}</span> {{ e.text }}</li>{% endfor %}
   </ul>
   {% endif %}
 </section>
 
-{% if downloads %}
+{% if doc.points %}
 <section>
   <h2>Downloads</h2>
   <ul class="downloads">
-    {% for d in downloads %}<li><a href="{{ d.href }}" download>{{ d.label }}</a> <span class="dl-note">{{ d.note }}</span></li>{% endfor %}
+    {% for file, note in [
+        ("points.txt", "coordinates, tab-separated"),
+        ("points.csv", "coordinates, CSV"),
+        ("points.json", "full record: value, provenance, verification"),
+        ("figure.svg", "this figure"),
+        ("family.json", "the optimal family: exact endpoints, 30-decimal sample members"),
+      ] if file != "family.json" or family %}
+    <li><a href="{{ file }}" download>{{ file }}</a> <span class="dl-note">{{ note }}</span></li>
+    {% endfor %}
   </ul>
 </section>
 {% endif %}
@@ -180,7 +188,7 @@
 
 <nav class="cross-links">
   <span>Same n elsewhere:</span>
-  {% for x in cross %}<a href="{{ base }}/{{ x.slug }}/{{ n }}/">{{ x.title }}</a>{% endfor %}
+  {% for other, title in cross %}<a href="{{ base }}/{{ other }}/{{ n }}/">{{ title }}</a>{% endfor %}
 </nav>
 
 {% if figure %}<script src="{{ base }}/assets/{{ assets['viewer.js'] }}" defer></script>{% endif %}

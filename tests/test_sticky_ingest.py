@@ -2,7 +2,7 @@
 overwrite (a submission merged after a better one landed in the same
 directory) can never lower an entry."""
 
-from build.ingest import sticky_candidate
+from build.sources import sticky_candidate
 
 
 def test_sticky_candidate_needs_coordinates():

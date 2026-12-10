@@ -35,26 +35,21 @@ import subprocess
 import sys
 from fractions import Fraction
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-from build.vendor.verify_exact import verify, fraction_to_30sig, PI  # noqa: E402
-from build.derive import (detect_symmetry, symmetry_label,  # noqa: E402
-                          minimal_triangles, congruence_classes)
-from build.ingest import N_MAX  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from build.config import N_MAX, ROOT, canonical_path  # noqa: E402
+from build.derive import (congruence_classes, detect_symmetry,  # noqa: E402
+                          minimal_triangles, symmetry_label)
+from build.sources import parse_minimal_polynomial  # noqa: E402
+from build.verify_exact import PI, fraction_to_30sig, verify  # noqa: E402
 
-# Lanes the automated pipeline verifies. external/ is THE submission lane
-# (meta.json needs "ref") — see CONTRIBUTING.md.
-SUBMISSION_ROOTS = {
-    "data/sources/external": "ref",
-}
+# The one lane the automated pipeline verifies — see CONTRIBUTING.md.
+SUBMISSION_ROOT = "data/sources/external"
 DIR_RE = re.compile(r"^(square|triangle|convex|circle)-n(\d{2,3})$")
 NUM_RE = re.compile(r"^-?\d{1,6}(\.\d{1,200})?$")
 MAX_COORD_BYTES = 64 * 1024
 MAX_META_BYTES = 8 * 1024
 MAX_POINTS = 100
 META_KEYS = {"ref": (True, 300), "credit": (False, 300), "note": (False, 2000)}
-MAX_POLY_DEGREE = 64
-MAX_COEFF_BITS = 4096
 
 
 def display_value(variant, frac):
@@ -96,20 +91,7 @@ def parse_coordinates_text(text, problems):
     return points
 
 
-def meta_keys_for(dirpath):
-    lane = str(pathlib.Path(dirpath).parent).replace("\\", "/")
-    for root, req in SUBMISSION_ROOTS.items():
-        if lane.endswith(root):
-            keys = dict(META_KEYS)
-            if req != "ref":
-                del keys["ref"]
-                keys[req] = (True, 300)
-                keys["value_fraction"] = (False, 200)
-            return keys
-    return META_KEYS
-
-
-def check_meta(path, problems, warnings, keys=META_KEYS):
+def check_meta(path, problems, warnings):
     if not path.exists():
         fail(problems, "`meta.json` is missing")
         return None
@@ -124,7 +106,7 @@ def check_meta(path, problems, warnings, keys=META_KEYS):
     if not isinstance(meta, dict):
         fail(problems, "`meta.json` must be a JSON object")
         return None
-    for key, (required, maxlen) in keys.items():
+    for key, (required, maxlen) in META_KEYS.items():
         if key not in meta:
             if required:
                 fail(problems, f"`meta.json` is missing required key `{key}`")
@@ -134,34 +116,9 @@ def check_meta(path, problems, warnings, keys=META_KEYS):
         elif len(meta[key]) > maxlen:
             fail(problems, f"`meta.json` key `{key}` exceeds {maxlen} characters")
     for key in meta:
-        if key not in keys:
+        if key not in META_KEYS:
             warnings.append(f"`meta.json` has unknown key `{key}` (ignored by ingest)")
     return meta
-
-
-def parse_poly_coeffs(raw, problems):
-    """exact.json's minimal_polynomial: integer coefficients, constant term
-    first. Accepts ints or strings of digits (for coefficients too large for
-    other tools' JSON parsers). Returns list[int] or None."""
-    if not isinstance(raw, list) or not 2 <= len(raw) <= MAX_POLY_DEGREE + 1:
-        fail(problems, "`minimal_polynomial` must be a list of 2 to "
-                       f"{MAX_POLY_DEGREE + 1} integer coefficients, constant term first")
-        return None
-    coeffs = []
-    for i, c in enumerate(raw):
-        if isinstance(c, str) and re.fullmatch(r"-?\d{1,1300}", c):
-            c = int(c)
-        if not isinstance(c, int) or isinstance(c, bool):
-            fail(problems, f"`minimal_polynomial[{i}]` is not an integer")
-            return None
-        if c.bit_length() > MAX_COEFF_BITS:
-            fail(problems, f"`minimal_polynomial[{i}]` exceeds {MAX_COEFF_BITS} bits")
-            return None
-        coeffs.append(c)
-    if coeffs[-1] == 0:
-        fail(problems, "`minimal_polynomial` has a zero leading coefficient")
-        return None
-    return coeffs
 
 
 def check_exact(path, value, problems, warnings):
@@ -182,8 +139,10 @@ def check_exact(path, value, problems, warnings):
     for key in data:
         if key not in ("minimal_polynomial", "note"):
             warnings.append(f"`exact.json` has unknown key `{key}` (ignored)")
-    coeffs = parse_poly_coeffs(data["minimal_polynomial"], problems)
-    if coeffs is None:
+    try:
+        coeffs = parse_minimal_polynomial(data["minimal_polynomial"])
+    except ValueError as exc:
+        fail(problems, f"`exact.json`: `minimal_polynomial` {exc}")
         return None
 
     def P(q):
@@ -206,7 +165,7 @@ def check_exact(path, value, problems, warnings):
 
 
 def canonical_value(variant, n):
-    path = ROOT / "data" / "canonical" / variant / f"n{n:02d}.json"
+    path = canonical_path(variant, n)
     if not path.exists():
         return None
     doc = json.loads(path.read_text())
@@ -240,7 +199,7 @@ def check_dir(dirpath, base=None):
         fail(problems, "`coordinates.txt` is missing")
         return res
     points = parse_coordinates(coord_path, problems)
-    check_meta(dirpath / "meta.json", problems, warnings, meta_keys_for(dirpath))
+    check_meta(dirpath / "meta.json", problems, warnings)
     for extra in sorted(p.name for p in dirpath.iterdir()
                         if p.name not in ("coordinates.txt", "meta.json",
                                           "exact.json")):
@@ -360,14 +319,12 @@ def changed_submission_dirs(base):
     for line in out.splitlines():
         if not line:
             continue
-        for root in SUBMISSION_ROOTS:
-            if line.startswith(root + "/"):
-                rel = pathlib.Path(line).parent
-                if rel != pathlib.Path(root):
-                    dirs.add(ROOT / pathlib.Path(*rel.parts[:4]))
-                break
-        else:
+        if not line.startswith(SUBMISSION_ROOT + "/"):
             out_of_scope.append(line)
+            continue
+        rel = pathlib.Path(line).parent
+        if rel != pathlib.Path(SUBMISSION_ROOT):
+            dirs.add(ROOT / pathlib.Path(*rel.parts[:4]))
     return sorted(dirs), out_of_scope
 
 
@@ -382,9 +339,9 @@ def render(results, out_of_scope):
             v = r["verify"]
             lines += [
                 "",
-                f"| | |",
-                f"|---|---|",
-                f"| verdict | **valid** — feasible in exact arithmetic |",
+                "| | |",
+                "|---|---|",
+                "| verdict | **valid** — feasible in exact arithmetic |",
                 f"| value (exact, 30 digits) | `{r['value_30sig']}` |",
                 f"| vs current canonical | {r['relation']} |",
                 f"| detected symmetry | {r['symmetry']} |",
@@ -409,7 +366,7 @@ def render(results, out_of_scope):
         if len(out_of_scope) > 20:
             lines.append(f"- … and {len(out_of_scope) - 20} more")
     lines += ["", "*Verification: exact rational arithmetic over all point "
-              "triples (`build/vendor/verify_exact.py`). A valid submission is "
+              "triples (`build/verify_exact.py`). A valid submission is "
               "adopted by ingest only if its exact value beats every other "
               "source for that entry; a PR may not replace an existing "
               "submission with a lower-valued one.*"]

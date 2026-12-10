@@ -1,5 +1,5 @@
 // Golden tests for the browser verifier: it must agree exactly with the
-// upstream dual-verified outputs on every vendored configuration.
+// upstream dual-verified outputs on every golden configuration.
 import { test } from "node:test";
 import assert from "node:assert";
 import { createRequire } from "node:module";
@@ -43,7 +43,7 @@ test("equilateral frame gives the affine-invariant value", () => {
   // float64 point lies ~1.2e-17 OUTSIDE the true triangle, so exact
   // feasibility correctly fails — but only at boundary precision, and the
   // value must still come out right.
-  const txt = readFileSync(path.join(here, "..", "data", "sources", "alphaevolve", "triangle_n11.txt"), "utf8");
+  const txt = readFileSync(path.join(here, "fixtures", "alphaevolve-triangle-n11-equilateral.txt"), "utf8");
   const got = verify("triangle-eq", parsePoints(txt));
   assert.strictEqual(got.feasible, false);
   assert.ok(got.violation_magnitude < 1e-15, String(got.violation_magnitude));

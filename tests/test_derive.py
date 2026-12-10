@@ -1,14 +1,12 @@
 """Symmetry detection and congruence grouping on known configurations."""
 
 import json
-import pathlib
-import sys
 
+from build.config import ROOT
 from build.derive import derive, symmetry_label
+from build.sources import exact_constructions
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "data" / "sources" / "exact"))
-import constructions  # noqa: E402
+constructions = exact_constructions()
 
 
 def _derive_exact(variant, n):
@@ -48,7 +46,7 @@ def test_triangle_frame_c3_detection():
     p = ROOT / "data" / "sources" / "reconstructed" / "triangle-n07"
     if not p.exists():
         return  # reconstruction not run yet
-    from build.vendor.verify_exact import parse_points_text
+    from build.verify_exact import parse_points_text
     pts = [[str(x), str(y)] for x, y in parse_points_text((p / "coordinates.txt").read_text())]
     d = derive("triangle", pts)
     assert d["symmetry"]["rotation"] and d["symmetry"]["rotation"]["order"] == 3

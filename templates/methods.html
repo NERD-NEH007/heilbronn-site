@@ -2,7 +2,109 @@
 {% block title %}Heilbronn — Methods & resources{% endblock %}
 {% block content %}
 <h1>Methods &amp; resources</h1>
-{{ body | safe }}
+<p>This site is an open, fully reproducible archive of best-known configurations
+for the Heilbronn problem. Every figure, table, and data download is compiled directly
+from exact coordinate records. All data and the exact verification pipeline
+are open source in <a href="https://github.com/tejstead/heilbronn-site">tejstead/heilbronn-site</a>,
+meaning any result on this site can be verified independently on your own machine.</p>
+
+<h2>Where the coordinates come from</h2>
+<ul>
+<li><strong>Community contributions</strong> — new configurations and exact
+algebraic proofs are submitted via pull requests (see <a href="https://github.com/tejstead/heilbronn-site/blob/main/CONTRIBUTING.md">CONTRIBUTING</a>).
+Continuous integration computes all triangle areas in exact rational arithmetic and posts
+an automated verification report on the PR. Recent record submissions include contributions
+from Nathan Sudermann-Merx, Rhys Chappell, and Chouaieb Nemri.</li>
+<li><strong>This site's own search campaigns</strong> — records for
+n = 17…36 across the variants and a number of convex and triangle entries
+between n = 37 and 71, submitted through the same lane as everyone else's.</li>
+<li><a href="https://github.com/NERD-NEH007/heilbronn-discovery-lab">NERD-NEH007/heilbronn-discovery-lab</a>
+— Ethan Hendren's search campaign: the first entries beyond n = 36 in all three
+variants, many of them since improved by Nathan Sudermann-Merx and others, and
+the proofs for triangle n = 8, 9 and 10.</li>
+<li><a href="https://github.com/cnemri/heilbronn-alphaevolve">cnemri/heilbronn-alphaevolve</a>
+— Chouaieb Nemri's AlphaEvolve-evolved search program (square n = 17, 21, 22
+records); the evolved program's architecture also powers several of the later
+batch records.</li>
+<li><a href="https://github.com/spiralulam/heilbronn">spiralulam/heilbronn</a>
+(MIT) — companion repository to Nathan Sudermann-Merx's certified-optimality
+papers: square n = 3…16, including the previously unpublished configurations
+of Peter Karpov and Mark Beyleveld. His original coordinates for later
+entries were also submitted here directly.</li>
+<li><a href="https://github.com/rhyschappell/heilbronn-n14-exact">rhyschappell/heilbronn-n14-exact</a>
+— Rhys Chappell's exact algebraic realization of the n = 14 square
+configuration; he has since contributed further records and the degree-15
+exact value for square n = 24.</li>
+<li><a href="https://github.com/google-deepmind/alphaevolve_results">google-deepmind/alphaevolve_results</a>
+— AlphaEvolve's published constructions (triangle n = 11, convex n = 13, 14). The
+coordinates shown for those entries now come from later realizations of the same
+configurations.</li>
+<li>Published exact constructions from the proofs (see the bibliography).</li>
+<li>The circle values for n ≤ 16 come from Erich Friedman's Packing Center
+page for circles (2006–2007, nearly all entries by David Cantrell), as cited
+by Hanyu Yang and Ethan Hendren from its archived copy; MathWorld's
+transcription is wrong at n = 11. Hanyu Yang's exactly certified census
+(<a href="https://doi.org/10.5281/zenodo.22091169">Zenodo, August 2026</a>)
+improved n = 13 and 14. Most coordinates for n ≤ 16 are this site's
+re-derivations at the published values. Ethan Hendren's AI-assisted proofs
+cover the disk at n = 4, 8, 9 and 10.</li>
+<li>Local reconstruction: for configurations whose coordinates were never
+published (mostly David Cantrell's), we re-derive them by numerical
+optimization seeded from the record figures, and accept a reconstruction
+only if its exact value and symmetry match the record entry. These are
+labeled <em>reconstructed</em> and never claim to be the original author's
+exact arrangement.</li>
+</ul>
+
+<h2>How this site's own records were found</h2>
+<ul>
+  <li><strong>Basin hopping:</strong> random perturbation of the coordinates followed by local optimization, keeping the best result.</li>
+  <li><strong>Successive linear programming:</strong> trust-region polishing of a candidate until its tied triangles agree to machine precision.</li>
+  <li><strong>Symmetry restriction:</strong> searching only configurations invariant under a chosen cyclic or dihedral group, which cuts the number of free coordinates.</li>
+  <li><strong>Laddering:</strong> adding a point to the best (n−1)-point configuration, or deleting one from the best (n+1)-point configuration, and re-optimizing.</li>
+  <li><strong>Evolved heuristics:</strong> the square n = 17 record came from a search program evolved with AlphaEvolve and run by Chouaieb Nemri.</li>
+</ul>
+
+<h2>Exact algebraic values</h2>
+<p>Whenever a configuration has an exact closed form, we determine its minimal polynomial
+through one of three paths: formal optimality proofs from the literature, polynomials
+provided by contributors (validated to 45 digits at build time), or direct symbolic
+derivation. For derived values, we identify the tightest triangle constraints, reduce them
+by the configuration's symmetry group, and solve the polynomial tie system using Gröbner
+bases followed by linear programming for any interior slack points.</p>
+<p>This process yielded the degree-5 quintic for triangle n&nbsp;=&nbsp;15 and the cubics for square
+n&nbsp;=&nbsp;10 and 12. In cases where a polynomial's Galois group is not solvable by radicals,
+algebraic theory prohibits any closed form in terms of nested roots; for those entries,
+we report the root of the minimal polynomial directly.</p>
+
+<h2>Verification</h2>
+<p>Every configuration on this site is checked with exact rational
+arithmetic: the coordinates' decimal literals are taken exactly, all C(n,3)
+triangle areas are enumerated, and the reported value is the exact minimum,
+normalized to a unit-area container. The build verifies every entry
+(<code>build/verify_exact.py</code>), submissions are re-verified by CI, and
+the in-browser <a href="/heilbronn/verifier/">verifier</a> is a separate
+implementation of the same computation; both are tested against the same
+reference outputs.</p>
+
+<h2>Normalization conventions</h2>
+<p>The container has <strong>unit area</strong>. Beware when comparing with papers: work in the unit
+<em>right</em> triangle (area ½) quotes triangle values half as large, and
+work in the unit-<em>radius</em> disk (area π) quotes circle values π times as
+large. The triangle problem is affine-invariant, so coordinates are stored in the
+right frame (0,0),(1,0),(0,1) and displayed equilateral. Circle coordinates are
+stored in the unit-radius disk x² + y² ≤ 1, where feasibility is an exact
+rational test; the exact rational of a circle entry is its raw minimal area πA,
+and only the displayed value divides by π.</p>
+
+<h2>Historical origin and attribution</h2>
+<p>These record tables build on the work of Erich Friedman, whose Packing Center
+cataloged Heilbronn configurations for decades before going offline in 2026.
+We preserved his historical records, attribution notes, and symmetry classifications
+in <code>data/curated/records.json</code>. All figures on this site are generated
+anew from verified coordinate sets. Individual record holders and proof credits
+are tracked on the <a href="/heilbronn/leaderboard/">leaderboard</a>.</p>
+
 <h2>Bibliography</h2>
 <ul class="refs">
 {% for r in bib %}

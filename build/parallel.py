@@ -1,10 +1,12 @@
 """Process-pool map for the per-entry build stages. Every job is a pure
-function of its input (it may write its own output file), and results come
-back in input order, so the build's output does not depend on the number
-of workers."""
+function of its input, and results come back in input order, so the build's
+output does not depend on the number of workers."""
 
+import atexit
+import concurrent.futures
+import functools
+import multiprocessing
 import os
-
 
 def jobs():
     """Worker processes: HEILBRONN_JOBS, else the CPU count.
@@ -15,15 +17,20 @@ def jobs():
         return os.cpu_count() or 1
 
 
+@functools.cache
+def _pool():
+    """One pool for the whole build: workers are spawned once and keep
+    their imports between stages."""
+    pool = concurrent.futures.ProcessPoolExecutor(
+        jobs(), mp_context=multiprocessing.get_context("spawn"))
+    atexit.register(pool.shutdown)
+    return pool
+
+
 def pmap(fn, items, chunksize=1):
     """list(map(fn, items)) across jobs() processes, in input order. fn must
     be a module-level function (spawned workers import it by name)."""
     items = list(items)
     if jobs() == 1 or len(items) < 2:
         return [fn(it) for it in items]
-    import concurrent.futures
-    import multiprocessing
-    ctx = multiprocessing.get_context("spawn")
-    with concurrent.futures.ProcessPoolExecutor(min(jobs(), len(items)),
-                                                mp_context=ctx) as ex:
-        return list(ex.map(fn, items, chunksize=chunksize))
+    return list(_pool().map(fn, items, chunksize=chunksize))

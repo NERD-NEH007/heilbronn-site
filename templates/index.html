@@ -13,8 +13,8 @@ and an in-browser <a href="{{ base }}/verifier/">rational arithmetic verifier</a
 <div class="index-figs">
 {% for v in variants %}
   <a href="{{ base }}/{{ v.slug }}/">
-    {{ v.thumb | safe }}
-    <span class="fig-title">{{ v.title }}</span>
+    <img width="220" height="220" alt="" src="{{ base }}/{{ v.slug }}/{{ v.thumb }}/figure.svg">
+    <span class="fig-title">{{ v.card }}</span>
   </a>
 {% endfor %}
 </div>
@@ -54,7 +54,7 @@ by a global solver within its tolerances, not proven).</p>
       <th>{{ row.n }}</th>
       {% for cell in row.cells %}
       <td>{% if cell %}<a href="{{ base }}/{{ cell.slug }}/{{ row.n }}/"
-        {% if cell.proven %}class="proven"{% elif cell.numerical %}class="numerical"{% endif %}>{{ cell.display }}</a>{% else %}—{% endif %}</td>
+        {% if cell.status != "record" %}class="{{ cell.status }}"{% endif %}>{{ cell.display }}</a>{% else %}—{% endif %}</td>
       {% endfor %}
     </tr>
   {% endfor %}

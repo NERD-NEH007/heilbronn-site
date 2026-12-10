@@ -32,7 +32,7 @@ jobs:
             --base "origin/${{ github.base_ref }}" --out report.md \
             || echo "CHECK_FAILED=1" >> "$GITHUB_ENV"
           cat report.md >> "$GITHUB_STEP_SUMMARY"
-          if grep -q "No submission directories under" report.md; then
+          if grep -q "No submission directories changed" report.md; then
             echo "HAS_SUBS=0" >> "$GITHUB_ENV"
           else
             echo "HAS_SUBS=1" >> "$GITHUB_ENV"

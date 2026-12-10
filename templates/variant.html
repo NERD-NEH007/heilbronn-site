@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 {% block title %}Heilbronn — {{ title }}{% endblock %}
-{% block description %}{{ intro_plain }}{% endblock %}
+{% block description %}{{ blurb }}{% endblock %}
 {% block content %}
 <h1>{{ title }}</h1>
-{{ intro | safe }}
+{% include "intro/" ~ slug ~ ".html" %}
 
 <div class="entries">
 {% for e in entries %}
 <section class="entry" id="{{ e.n }}">
   <div class="entry-n"><a href="{{ base }}/{{ slug }}/{{ e.n }}/">{{ e.n }}.</a></div>
   <a class="entry-fig" href="{{ base }}/{{ slug }}/{{ e.n }}/" aria-label="n = {{ e.n }} details">
-    {% if e.fig %}{{ e.fig | safe }}{% else %}<span class="placeholder">?</span>{% endif %}
+    {% if e.has_figure %}<img loading="lazy" width="260" height="260" alt="" src="{{ base }}/{{ slug }}/{{ e.n }}/figure.svg">{% else %}<span class="placeholder">?</span>{% endif %}
   </a>
   <div class="entry-text">
     <p class="entry-value">A =
@@ -22,8 +22,8 @@
     {% if e.symline %}<p class="entry-line entry-sym">{{ e.symline | capitalize }}.</p>{% endif %}
     <p class="entry-links">
       <a href="{{ base }}/{{ slug }}/{{ e.n }}/">details &amp; viewer</a> ·
-      {% if e.fig %}<a href="{{ base }}/{{ slug }}/{{ e.n }}/points.txt">coordinates</a>{% else %}coordinates unavailable{% endif %}
-      <span class="badge badge-{{ e.status }}">{{ status_labels.get(e.status, e.status) }}</span>
+      {% if e.has_figure %}<a href="{{ base }}/{{ slug }}/{{ e.n }}/points.txt">coordinates</a>{% else %}coordinates unavailable{% endif %}
+      <span class="badge badge-{{ e.status }}">{{ badge_labels[e.status] }}</span>
     </p>
   </div>
 </section>

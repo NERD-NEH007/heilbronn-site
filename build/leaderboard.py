@@ -52,14 +52,8 @@ def canon(name):
 
 
 def value_of(doc):
-    val = doc["value"]
-    for k in ("exact_decimal", "decimal", "published_decimal"):
-        if val.get(k):
-            try:
-                return float(val[k])
-            except ValueError:
-                pass
-    return None
+    dec = doc["value"].get("exact_decimal") or doc["value"].get("decimal")
+    return float(dec) if dec else None
 
 
 def leaderboards(docs):

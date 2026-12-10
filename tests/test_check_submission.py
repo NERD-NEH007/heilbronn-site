@@ -1,13 +1,10 @@
 """Directory-name rules of the submission checker (n up to 100, per-variant caps)."""
 
 import pathlib
-import sys
 
 import pytest
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
-import check_submission  # noqa: E402
+from scripts import check_submission
 
 MISSING = "`coordinates.txt` is missing"
 

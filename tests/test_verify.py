@@ -1,4 +1,4 @@
-"""Golden tests: the vendored verifier must reproduce the dual-verifier
+"""Golden tests: the build's verifier must reproduce the dual-verifier
 outputs committed alongside coordinates, byte-for-byte on the exact fields.
 Fixtures live under tests/fixtures/golden/ only: submission directories
 get overwritten by better coordinates, so a verify_output.json must never sit
@@ -9,7 +9,7 @@ import pathlib
 
 import pytest
 
-from build.vendor.verify_exact import parse_points_text, verify
+from build.verify_exact import parse_points_text, verify
 
 SOURCES = pathlib.Path(__file__).resolve().parent.parent / "data" / "sources"
 
@@ -33,7 +33,7 @@ def test_matches_upstream_verify_output(d):
 
 
 def test_square_n11_is_goldberg_exact():
-    """Goldberg's n=11 value is exactly 1/27 only in the limit; the vendored
+    """Goldberg's n=11 value is exactly 1/27 only in the limit; the
     float coordinates must evaluate within the published display window."""
     import fractions
     data = json.loads((SOURCES / "spiralulam" / "config_n11.json").read_text())

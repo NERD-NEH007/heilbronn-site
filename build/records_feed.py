@@ -9,12 +9,11 @@ rows count too, so a record is in the feed from the build that ingests it."""
 
 import html
 import json
-import pathlib
 import subprocess
 from datetime import datetime
 from decimal import Decimal
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+from .config import ROOT
 # Same rule as the tie tolerance: re-polishing coordinates moves a value in
 # its far digits, which is not a new record.
 MIN_GAIN = Decimal("1e-9")

@@ -6,41 +6,37 @@ recessive grid, direct labels + native <title> tooltips)."""
 
 import math
 
-from .ingest import N_MAX
+from . import palette
+from .config import VARIANTS
+from .format import best_decimal, coord as _fmt
 
 W, H = 720, 400
 ML, MR, MT, MB = 62, 120, 18, 46  # margins: right one leaves room for labels
 
-SERIES = {
-    "square": ("#2a78d6", "#3987e5"),
-    "triangle": ("#eb6834", "#d95926"),
-    "convex": ("#1baf7a", "#199e70"),
-    "circle": ("#eda100", "#c98500"),
-}
 
+def _series_rules(colors):
+    return "".join(f".s-{k}{{stroke:{c}}} .m-{k}{{fill:{c}}} .t-{k}{{fill:{c}}}"
+                   for k, c in zip(VARIANTS, colors))
+
+
+_LIGHT, _DARK = palette.LIGHT, palette.DARK
 STYLE = (
     "<style>"
     "text{font-family:ui-sans-serif,system-ui,sans-serif;font-size:12.5px;fill:#55534e}"
-    ".title{font-size:13.5px;font-weight:600;fill:#1c1c22}"
-    ".grid{stroke:#e4e2dc;stroke-width:1}"
-    ".axis{stroke:#a9a49b;stroke-width:1.2}"
+    f".title{{font-size:13.5px;font-weight:600;fill:{_LIGHT['fg']}}}"
+    f".grid{{stroke:{_LIGHT['line']};stroke-width:1}}"
+    f".axis{{stroke:{palette.OUTLINE_LIGHT};stroke-width:1.2}}"
     ".series{fill:none;stroke-width:2}"
     ".lbl{font-weight:600}"
     # Halo in the page background so a label stays legible over lines.
-    ".halo{paint-order:stroke;stroke:#fdfcfa;stroke-width:4px;stroke-linejoin:round}"
-    + "".join(f".s-{k}{{stroke:{l}}} .m-{k}{{fill:{l}}} .t-{k}{{fill:{l}}}"
-              for k, (l, d) in SERIES.items()) +
+    f".halo{{paint-order:stroke;stroke:{_LIGHT['bg']};stroke-width:4px;stroke-linejoin:round}}"
+    + _series_rules(palette.CATEGORICAL_LIGHT) +
     "@media(prefers-color-scheme:dark){"
-    "text{fill:#97959e}.title{fill:#e8e6e1}.halo{stroke:#16161a}"
-    ".grid{stroke:#2c2c33}.axis{stroke:#4b4b54}"
-    + "".join(f".s-{k}{{stroke:{d}}} .m-{k}{{fill:{d}}} .t-{k}{{fill:{d}}}"
-              for k, (l, d) in SERIES.items()) +
+    f"text{{fill:{_DARK['muted']}}}.title{{fill:{_DARK['fg']}}}.halo{{stroke:{_DARK['bg']}}}"
+    f".grid{{stroke:{_DARK['line']}}}.axis{{stroke:{palette.OUTLINE_DARK}}}"
+    + _series_rules(palette.CATEGORICAL_DARK) +
     "}</style>"
 )
-
-
-def _fmt(v):
-    return f"{v:.2f}".rstrip("0").rstrip(".")
 
 
 def chart(series, *, title, ylabel, logy=False, yticks, ytick_fmt=str,
@@ -108,19 +104,14 @@ def chart(series, *, title, ylabel, logy=False, yticks, ytick_fmt=str,
 
 def build_charts(docs):
     """docs: {(variant, n): canonical doc}. Returns {chart_id: svg}."""
-    def val(d):
-        s = d["value"].get("exact_decimal") or d["value"]["decimal"]
-        return float(s) if s else None
-
     a_series, a2_series, tie_series = {}, {}, {}
-    for v in SERIES:
+    for v in VARIANTS:
         a, a2, t = [], [], []
-        for n in range(3, max(N_MAX.values()) + 1):
-            d = docs.get((v, n))
-            if not d or not d["points"]:
+        for (w, n), d in docs.items():
+            if w != v or not d["points"]:
                 continue
-            x = val(d)
-            proven = d["status"] in ("proven", "trivial")
+            x = float(best_decimal(d))
+            proven = d["status"] == "proven"
             a.append((n, x, proven, f"A = {x:.6g}" + (" (proven)" if proven else "")))
             a2.append((n, x * n * n, proven, f"n²A = {x * n * n:.4g}"))
             ties = d["verify"]["num_min_ties"]
