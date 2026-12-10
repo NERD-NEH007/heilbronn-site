@@ -361,8 +361,20 @@
    "text": "status changed from proven to numerically optimal: the solver certificate (arXiv:2603.11107) holds within floating-point tolerances, and the paper states that no rigorous optimality proof is known"
   },
   {
+   "date": "2026-11-10",
+   "text": "exact-arithmetic proof of optimality posted by Tyler Satchel Orden: a reduction to three search domains (reproving Theorem 1 of arXiv:2603.11107) and 136,050,290 branch-and-bound leaf certificates, checked in exact integer arithmetic by three separately written checkers (two share a driver part, one shares no code), plus an exactly checked local lemma near the Comellas–Yebra configuration, show H(9) = (9√65 − 55)/320 with that configuration unique up to symmetry; AI-assisted, unrefereed, and so far checked only by its author"
+  },
+  {
    "date": "2026-11-13",
    "text": "computer-assisted proof of optimality posted by Ethan Hendren: an exact-arithmetic branch and bound (LP bounds verified in exact integer arithmetic, neighbourhood of the optimum closed by an interval-arithmetic certificate) shows H(9) = (9√65 − 55)/320 with the Comellas–Yebra configuration unique up to symmetry; AI-assisted and not yet independently verified, so the entry stays numerically optimal"
+  },
+  {
+   "date": "2026-11-20",
+   "text": "formal proof by The-Anh Vu-Le in Lean 4 with mathlib, by a different method: H(9) = (9√65 − 55)/320, attained only by the Comellas–Yebra configuration up to the symmetries of the square, with every certificate checked by Lean's kernel and resting on the three standard axioms alone; registered in Palomar as PALOMAR-2026-11-20-000006"
+  },
+  {
+   "date": "2026-12",
+   "text": "status changed from numerically optimal to proven: three independent proofs (Orden, Hendren, and Vu-Le's machine-checked Lean formalization)"
   }
  ],
  "triangle/10": [

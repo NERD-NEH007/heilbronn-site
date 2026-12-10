@@ -169,6 +169,17 @@
    "url": "https://github.com/NERD-NEH007/heilbronn-discovery-lab/releases/tag/v1.0-n9",
    "title": "E. Hendren, A computer-assisted proof that the known nine-point Heilbronn configuration in the unit square is optimal (November 2026), github.com/NERD-NEH007/heilbronn-discovery-lab"
   },
+  "orden-2026-square9": {
+   "kind": "doi",
+   "id": "10.5281/zenodo.24094373",
+   "url": "https://doi.org/10.5281/zenodo.24094373",
+   "title": "T. S. Orden, Exact optimality certificates for Heilbronn's triangle problem with nine points in the unit square, Zenodo (10 November 2026)"
+  },
+  "vu-le-2026-lean-square9": {
+   "kind": "web",
+   "url": "https://github.com/vltanh/lean4-heilbronn",
+   "title": "T.-A. Vu-Le, Heilbronn's triangle problem in the unit square, proved in Lean 4 with mathlib (November 2026), github.com/vltanh/lean4-heilbronn; Palomar registry PALOMAR-2026-11-20-000006"
+  },
   "hendren-2026-triangle8": {
    "kind": "doi",
    "id": "10.5281/zenodo.24338251",
@@ -291,6 +302,8 @@
   ],
   "square/9": [
    "sudermann-merx-2026-square",
+   "vu-le-2026-lean-square9",
+   "orden-2026-square9",
    "hendren-2026-square9",
    "chen-gpgpu-2016",
    "comellas-yebra-2002",
@@ -468,7 +481,8 @@
   "circle/4": "hendren-2026-disk8",
   "convex/9": "hendren-2026-convex9",
   "convex/10": "hendren-2026-convex10",
-  "convex/11": "hendren-2026-convex11"
+  "convex/11": "hendren-2026-convex11",
+  "square/9": "vu-le-2026-lean-square9"
  },
  "numerical": {
   "square/9": "sudermann-merx-2026-square",

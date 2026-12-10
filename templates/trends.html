@@ -38,11 +38,12 @@ optimal tie configurations, rather than genuine structural decreases in the math
 
 <h2>State of the frontier</h2>
 <ul>
-<li>Proven optimal: square n ≤ 8, triangle n ≤ 10, convex n ≤ 11, circle n = 3, 4, 8, 9, 10. The triangle
+<li>Proven optimal: square n ≤ 9, triangle n ≤ 10, convex n ≤ 11, circle n = 3, 4, 8, 9, 10. The triangle
 proofs for n = 8, 9 and 10, the convex proofs for n = 9, 10 and 11 and the circle proofs for n = 8, 9 and 10
 are AI-assisted computer searches
-whose certificate traces have so far been replayed only by their author.</li>
-<li>Numerically optimal (solver-certified within floating-point tolerances, not proven): square n = 9, 10.</li>
+whose certificate traces have so far been replayed only by their author. The square n = 9 proof is
+formalized in Lean 4 and checked by its kernel.</li>
+<li>Numerically optimal (solver-certified within floating-point tolerances, not proven): square n = 10.</li>
 <li>Everything else is a best known configuration.</li>
 </ul>
 {% endblock %}

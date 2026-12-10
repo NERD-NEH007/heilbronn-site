@@ -36,10 +36,11 @@ META = {
         "blurb": "Arranging n points in the unit square to maximize the minimal triangle area.",
         "intro": (
             "<p>Distribute <em>n</em> points in the unit square [0,1]² to maximize the area "
-            "A(n) of the smallest triangle formed by any three points. Optimality is formally "
-            "proven for n ≤ 8. For n = 9 and 10 a global solver has certified the known "
-            "configurations as optimal within its floating-point tolerances, which is strong "
-            "numerical evidence but not a proof. For n ≥ 11, the values shown represent the "
+            "A(n) of the smallest triangle formed by any three points. Optimality is proven "
+            "for n ≤ 9; the n = 9 proof is formalized in Lean 4 and checked by its kernel. "
+            "For n = 10 a global solver has certified the known configuration as optimal "
+            "within its floating-point tolerances, which is strong numerical evidence but not "
+            "a proof. For n ≥ 11, the values shown represent the "
             "current best-known configurations found by numerical search and geometric "
             "construction.</p>"),
     },

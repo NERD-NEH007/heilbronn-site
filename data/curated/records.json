@@ -89,7 +89,10 @@
    "name": "F. Comellas and J. Yebra",
    "date": "December 2001"
   },
-  "proved": null,
+  "proved": {
+   "name": "The-Anh Vu-Le",
+   "date": "November 2026"
+  },
   "trivial": false,
   "symmetry": "Symmetric about a diagonal",
   "notes": [],
