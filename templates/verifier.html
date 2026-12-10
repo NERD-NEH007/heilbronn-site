@@ -36,6 +36,6 @@ everything client-side; nothing is uploaded.</p></noscript>
 Comparison against this site's best known values uses <code>values.json</code>
 from the current build.</p>
 
-<script>window.HEILBRONN_VALUES_URL = "{{ base }}/assets/{{ values_name }}";</script>
+<script>window.HEILBRONN_VALUES_URL = "{{ base }}/assets/{{ assets['values.json'] }}";</script>
 <script src="{{ base }}/assets/{{ assets['verifier.js'] }}" defer></script>
 {% endblock %}

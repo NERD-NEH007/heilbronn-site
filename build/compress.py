@@ -2,26 +2,25 @@
 `file_server precompressed` serves compressed bytes with zero CPU."""
 
 import gzip
-import pathlib
 
 import brotli
 
-from .parallel import pmap
-
-DIST = pathlib.Path(__file__).resolve().parent.parent / "dist"
+from .cache import cached_map
+from .config import DIST_ROOT
 
 TEXT_SUFFIXES = {".html", ".css", ".js", ".svg", ".json", ".txt", ".csv", ".xml"}
 
 
-def _compress_one(path):
-    f = pathlib.Path(path)
-    data = f.read_bytes()
-    f.with_name(f.name + ".gz").write_bytes(gzip.compress(data, 9))
-    f.with_name(f.name + ".br").write_bytes(brotli.compress(data, quality=11))
+def _pack(data):
+    """(.gz, .br) of one file. No gzip timestamp: same input, same bytes."""
+    return gzip.compress(data, 9, mtime=0), brotli.compress(data, quality=11)
 
 
 def compress_all():
-    files = sorted(str(f) for f in DIST.rglob("*")
+    files = sorted(f for f in DIST_ROOT.rglob("*")
                    if f.is_file() and f.suffix in TEXT_SUFFIXES)
-    pmap(_compress_one, files, chunksize=16)
+    contents = [f.read_bytes() for f in files]
+    for f, (gz, br) in zip(files, cached_map("pack", _pack, contents, key=bytes, chunksize=16)):
+        f.with_name(f.name + ".gz").write_bytes(gz)
+        f.with_name(f.name + ".br").write_bytes(br)
     return len(files)

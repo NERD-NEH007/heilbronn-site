@@ -8,15 +8,10 @@ as the verifiers.
 """
 
 import bisect
-import itertools
 import math
 from fractions import Fraction
 
-from .vendor.verify_exact import convex_hull, scan_triangles
-
-# Friedman's GIF palette, reused so our figures rhyme with the originals.
-PALETTE = ["#e02020", "#2020e0", "#00a020", "#d4b400", "#f07800",
-           "#00b0b0", "#7f007f", "#7f7f7f", "#7f7fff", "#e000e0"]
+from .verify_exact import scan_triangles
 
 SQ3 = math.sqrt(3.0)
 
@@ -229,7 +224,7 @@ def _detect_at(variant, points, tol):
 
 def symmetry_label(sym, variant):
     """Map a detected group to the record ledger's wording, for cross-checking."""
-    g, axes = sym["group"], sym["axes"]
+    g = sym["group"]
     if g == "C1":
         return "Not symmetric"
     if g == "C2":
@@ -308,3 +303,8 @@ def derive(variant, points_str):
         "symmetry": sym,
         "orbits": orbits(variant, pts, sym),
     }
+
+
+def derive_job(job):
+    """derive() for the worker pool: job is (variant, points_str)."""
+    return derive(*job)

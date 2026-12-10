@@ -1,13 +1,9 @@
 dist/
+.cache/
 .venv/
 __pycache__/
 *.pyc
 .DS_Store
-reconstruct/cache/
-
-# private: correspondence drafts, pending claim bundles
-reconstruct/outreach/
-reconstruct/claims-out/
 .pytest_cache/
 
 # Lean proof projects are committed source-only.

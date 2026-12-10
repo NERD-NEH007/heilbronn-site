@@ -1,12 +1,7 @@
-#!/usr/bin/env python3
 """Exact verifier for Heilbronn-type point configurations.
 
-Adapted from the companion search repository's verifiers/verify_a.py
-(same arithmetic, same output schema) with the core exposed as a library
-function `verify(variant, points)` so the build pipeline can call it per
-configuration. The CLI form is kept byte-compatible:
-
-    python3 verify_exact.py VARIANT FILE
+`verify(variant, points)` is what the build and the submission checker
+call (scripts/check_submission.py is the command-line front end).
 
 All arithmetic is exact. Coordinates are read as rationals
 (fractions.Fraction); the triangle scan puts them over one common
@@ -24,8 +19,6 @@ because the factor is common. Only the 30-digit decimal involves pi, taken
 from a 100-digit constant.
 """
 
-import sys
-import json
 import math
 import itertools
 from fractions import Fraction
@@ -62,11 +55,6 @@ def parse_points_text(text):
             )
         points.append((Fraction(parts[0]), Fraction(parts[1])))
     return points
-
-
-def parse_points(path):
-    with open(path, "r") as fh:
-        return parse_points_text(fh.read())
 
 
 def cross(o, a, b):
@@ -249,18 +237,3 @@ def verify(variant, points):
         # byte-identical to the upstream verifiers'.
         result["value_scale"] = scale
     return result
-
-
-def main(argv):
-    if len(argv) != 3 or argv[1] not in VARIANTS:
-        sys.stderr.write("usage: python3 verify_exact.py VARIANT FILE\n")
-        sys.stderr.write("VARIANT: one of %s\n" % ", ".join(VARIANTS))
-        return 2
-    result = verify(argv[1], parse_points(argv[2]))
-    result.pop("_value")
-    print(json.dumps(result))
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main(sys.argv))

@@ -3,10 +3,13 @@ from that configuration's own figure.svg so the card and the page figure
 can never disagree. Pillow only — no SVG rasterizer or system libraries.
 Light-theme colors; link previews have no dark mode."""
 
+import io
 import re
 import xml.etree.ElementTree as ET
 
 from PIL import Image, ImageDraw, ImageFont
+
+from . import palette
 
 W, H = 1200, 630
 SS = 2                      # supersampling factor (Pillow draws without AA)
@@ -14,13 +17,13 @@ FIG = 550                   # figure box, in final pixels
 FIG_X, FIG_Y = 40, (H - FIG) // 2
 TEXT_X = 650
 
-BG = "#fdfcfa"
-FG = "#1c1c22"
-MUTED = "#6a6a72"
-ACCENT = "#b33c1a"
-DOMAIN = "#a9a49b"
-POINT = "#23232b"
-POINT_RING = "#fdfcfa"
+BG = palette.LIGHT["bg"]
+FG = palette.LIGHT["fg"]
+MUTED = palette.LIGHT["muted"]
+ACCENT = palette.LIGHT["accent"]
+DOMAIN = palette.OUTLINE_LIGHT
+POINT = palette.POINT_LIGHT
+POINT_RING = BG
 
 NS = "{http://www.w3.org/2000/svg}"
 
@@ -116,6 +119,8 @@ def _quantize(img, colors=112):
     return img.quantize(palette=ref, dither=Image.Dither.NONE)
 
 
-def write_card(path, svg_text, heading, value, status,
-               footer="math.tejstead.com/heilbronn"):
-    _quantize(card(svg_text, heading, value, status, footer)).save(path, optimize=True)
+def card_png(job):
+    """PNG bytes for one card. job: (svg_text, heading, value, status, footer)."""
+    out = io.BytesIO()
+    _quantize(card(*job)).save(out, format="PNG", optimize=True)
+    return out.getvalue()

@@ -30,19 +30,18 @@ New records are announced in an Atom feed,
 | `data/sources/` | Coordinate sources, each directory with its own `ATTRIBUTION.md`. `external/` is where submissions go. |
 | `data/curated/` | The record ledger (`records.json`), references, overrides, changelog. |
 | `data/canonical/` | One JSON per configuration, generated from the sources. |
-| `build/` | The site generator. |
-| `search/` | The search toolkit behind the site's own records. |
-| `reconstruct/` | Optimization that recovers configurations whose coordinates were never published. |
+| `build/` | The site generator and the exact verifier (`verify_exact.py`). |
 | `proofs/` | Formal proofs and snapshots for external verifiers. |
-| `scripts/` | The submission checker and import helpers. |
+| `scripts/` | The submission checker and the external-link checker. |
 | `templates/`, `assets/` | Jinja2 templates, CSS, JavaScript. |
 | `tests/` | pytest and node golden tests for the two verifiers. |
 
 ## Building locally
 
 ```
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 make build   # build the full site into dist/
-make test    # run the verifier tests
+make test    # run the tests
 make serve   # preview on :8080
 ```
 

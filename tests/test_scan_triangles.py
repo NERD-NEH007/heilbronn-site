@@ -2,17 +2,14 @@
 replaced: same minimum, same first minimal triple, same tie set."""
 
 import itertools
-import pathlib
 import random
-import sys
 from fractions import Fraction
 
 import pytest
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-from build.vendor.verify_exact import (TIE_FACTOR, parse_points_text,  # noqa: E402
-                                       scan_triangles, triangle_area)
+from build.config import ROOT
+from build.verify_exact import (TIE_FACTOR, parse_points_text,
+                                scan_triangles, triangle_area)
 
 
 def reference(points):

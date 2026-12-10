@@ -20,49 +20,50 @@ rainbow.
 
 import math
 
+from . import palette
 from .derive import SQ3
-from .vendor.verify_exact import convex_hull
+from .format import coord as _fmt
+from .verify_exact import convex_hull
 
 SIZE = 1000
 PAD = 40
 
-# Validated categorical palette (dataviz reference instance, fixed order),
-# stepped separately for light and dark surfaces.
-CC_LIGHT = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300"]
-CC_DARK = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#008300"]
-MAX_CC = len(CC_LIGHT)
+MAX_CC = len(palette.CATEGORICAL_LIGHT)
 
 
-def _style(class_count, single):
-    ccs = 1 if single else class_count
-    light = []
-    dark = []
-    for i in range(ccs):
-        c = CC_LIGHT[0] if single else CC_LIGHT[i]
-        d = CC_DARK[0] if single else CC_DARK[i]
-        light.append(f".cc-{i}{{fill:{c};stroke:{c}}}")
-        dark.append(f".cc-{i}{{fill:{d};stroke:{d}}}")
+def single_color(classes):
+    """True when the minimal triangles are drawn in one color: too many
+    congruence classes for the palette, or no two triangles congruent."""
+    return len(classes) > MAX_CC or all(len(c["triangles"]) == 1 for c in classes)
+
+
+def _style(class_count):
+    def slots(colors):
+        return "".join(f".cc-{i}{{fill:{c};stroke:{c}}}"
+                       for i, c in enumerate(colors[:class_count]))
+    light, dark = palette.LIGHT, palette.DARK
+    free_light, free_dark = palette.CATEGORICAL_LIGHT[1], palette.CATEGORICAL_DARK[1]
     return (
         "<style>"
-        ".domain{fill:none;stroke:#a9a49b;stroke-width:2.5}"
+        f".domain{{fill:none;stroke:{palette.OUTLINE_LIGHT};stroke-width:2.5}}"
         ".mintri{fill-opacity:.3;stroke-width:2;stroke-linejoin:round}"
-        ".points circle{fill:#23232b;stroke:#fdfcfa;stroke-width:2.5}"
-        ".points circle.orbit-hl{stroke:#b33c1a;stroke-width:4}"
-        ".points circle.free{fill:#eb6834}"
-        ".traces polyline{fill:none;stroke:#eb6834;stroke-width:2.5;"
+        f".points circle{{fill:{palette.POINT_LIGHT};stroke:{light['bg']};stroke-width:2.5}}"
+        f".points circle.orbit-hl{{stroke:{light['accent']};stroke-width:4}}"
+        f".points circle.free{{fill:{free_light}}}"
+        f".traces polyline{{fill:none;stroke:{free_light};stroke-width:2.5;"
         "stroke-dasharray:3 8;opacity:.9}"
         ".sym{display:none}"
-        ".sym line{stroke:#b33c1a;stroke-width:2;stroke-dasharray:10 8}"
-        ".sym circle{fill:none;stroke:#b33c1a;stroke-width:2}"
-        + "".join(light) +
+        f".sym line{{stroke:{light['accent']};stroke-width:2;stroke-dasharray:10 8}}"
+        f".sym circle{{fill:none;stroke:{light['accent']};stroke-width:2}}"
+        + slots(palette.CATEGORICAL_LIGHT) +
         "@media(prefers-color-scheme:dark){"
-        ".domain{stroke:#4b4b54}"
-        ".points circle{fill:#e8e6e1;stroke:#16161a}"
-        ".points circle.orbit-hl{stroke:#ef7d54}"
-        ".points circle.free{fill:#d95926}"
-        ".traces polyline{stroke:#d95926}"
-        ".sym line,.sym circle{stroke:#ef7d54}"
-        + "".join(dark) +
+        f".domain{{stroke:{palette.OUTLINE_DARK}}}"
+        f".points circle{{fill:{dark['fg']};stroke:{dark['bg']}}}"
+        f".points circle.orbit-hl{{stroke:{dark['accent']}}}"
+        f".points circle.free{{fill:{free_dark}}}"
+        f".traces polyline{{stroke:{free_dark}}}"
+        f".sym line,.sym circle{{stroke:{dark['accent']}}}"
+        + slots(palette.CATEGORICAL_DARK) +
         "}"
         "</style>"
     )
@@ -73,16 +74,17 @@ def _square_tf():
     return lambda x, y: (PAD + x * s, SIZE - PAD - y * s)
 
 
+def _equilateral_tf():
+    # Equilateral frame (0,0),(1,0),(1/2,√3/2) -> canvas, centered vertically.
+    s = SIZE - 2 * PAD
+    oy = (SIZE - s * SQ3 / 2) / 2
+    return lambda ex, ey: (PAD + ex * s, SIZE - oy - ey * s)
+
+
 def _triangle_tf():
     # Right frame -> equilateral display frame -> canvas.
-    s = SIZE - 2 * PAD
-    h = s * SQ3 / 2
-    oy = (SIZE - h) / 2
-    def tf(x, y):
-        ex = x + y / 2
-        ey = y * SQ3 / 2
-        return (PAD + ex * s, SIZE - oy - ey * s)
-    return tf
+    eq = _equilateral_tf()
+    return lambda x, y: eq(x + y / 2, y * SQ3 / 2)
 
 
 def _circle_tf():
@@ -112,10 +114,6 @@ def transform_for(variant, points):
     if variant == "circle":
         return _circle_tf()
     return _convex_tf(points)
-
-
-def _fmt(v):
-    return f"{v:.2f}".rstrip("0").rstrip(".")
 
 
 def _poly(pts, **attrs):
@@ -197,7 +195,7 @@ def family_svg(variant, points_str, derived, fam, svg_id="famfig"):
         f'<svg id="{svg_id}" xmlns="http://www.w3.org/2000/svg" '
         f'viewBox="0 0 {SIZE} {SIZE}" role="img" class="single" '
         f'aria-label="family of optimal configurations, {variant} n = {len(pts)}">'
-        + _style(1, True)
+        + _style(1)
         + f'<g class="domain">{domain}</g>'
         f'<g class="mintris">{"".join(mintris)}</g>'
         f'<g class="traces">{"".join(traces)}</g>'
@@ -231,19 +229,18 @@ def figure_svg(variant, points_str, derived, svg_id="fig"):
     tf = transform_for(variant, pts)
 
     classes = derived["classes"]
-    single = len(classes) > MAX_CC or all(len(c["triangles"]) == 1 for c in classes)
-
-    # Special case: square n=16 gets tesseract-based coloring
+    single = single_color(classes)
     if variant == "square" and len(pts) == 16:
+        # The tesseract shadow is colored by parallelogram group instead.
         cc_of = _tesseract_cc(derived["ties"])
         single = False
         class_count = 3
+    elif single:
+        cc_of = dict.fromkeys(derived["ties"], 0)
+        class_count = 1
     else:
-        cc_of = {}
+        cc_of = {t: ci for ci, cls in enumerate(classes) for t in cls["triangles"]}
         class_count = len(classes)
-        for ci, cls in enumerate(classes):
-            for t in cls["triangles"]:
-                cc_of[t] = 0 if single else ci
 
     mintris = []
     for t in derived["ties"]:
@@ -267,12 +264,8 @@ def figure_svg(variant, points_str, derived, svg_id="fig"):
 
     sym_elems = []
     sym = derived["symmetry"]
-    if variant == "triangle":
-        s = SIZE - 2 * PAD
-        oy = (SIZE - s * SQ3 / 2) / 2
-        sym_tf = lambda ex, ey: (PAD + ex * s, SIZE - oy - ey * s)
-    else:
-        sym_tf = tf
+    # Triangle symmetry elements are reported in the equilateral frame.
+    sym_tf = _equilateral_tf() if variant == "triangle" else tf
     if sym["rotation"]:
         cx, cy = sym_tf(*sym["rotation"]["center"])
         sym_elems.append(
@@ -292,8 +285,8 @@ def figure_svg(variant, points_str, derived, svg_id="fig"):
         f'<svg id="{svg_id}" xmlns="http://www.w3.org/2000/svg" '
         f'viewBox="0 0 {SIZE} {SIZE}" role="img" '
         f'aria-label="{variant} configuration, n = {len(pts)}"'
-        f'{" class=" + chr(34) + "single" + chr(34) if single else ""}>'
-        + _style(class_count, single)
+        + (' class="single">' if single else '>')
+        + _style(class_count)
         + f'<g class="domain">{domain_outline(variant, points_str, tf)}</g>'
         f'<g class="mintris">{"".join(mintris)}</g>'
         f'<g class="sym">{"".join(sym_elems)}</g>'

@@ -55,6 +55,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+
+      # The build's own content-addressed cache (verification, cards,
+      # compression). Entries are keyed on their inputs and on the build
+      # code, so a stale or missing cache only costs time. Pull-request
+      # runs can read main's cache but never write to it.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/build
+          key: build-cache-${{ hashFiles('build/**', 'data/**', 'templates/**', 'assets/**') }}
+          restore-keys: build-cache-
 
       - name: Build the site
         run: |

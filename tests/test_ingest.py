@@ -4,21 +4,9 @@ import json
 import pathlib
 from fractions import Fraction
 
-from build.ingest import eq_to_right_frame, record_window
-from build.vendor.verify_exact import verify, parse_points_text
+from build.ingest import record_window
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-
-
-def test_eq_to_right_frame_preserves_value_and_feasibility():
-    src = ROOT / "data" / "sources" / "alphaevolve" / "triangle_n11.txt"
-    pts_eq = [[str(x), str(y)] for x, y in parse_points_text(src.read_text())]
-    pts_right = eq_to_right_frame(pts_eq)
-    pts = [(Fraction(x), Fraction(y)) for x, y in pts_right]
-    res = verify("triangle", pts)
-    assert res["feasible"], res["violations"]
-    # Published AlphaEvolve value: 0.036529889880030156 (normalized).
-    assert abs(res["_value"] - Fraction("0.036529889880030156")) < Fraction(1, 10**13)
 
 
 def test_record_window_accepts_rounded_and_truncated():

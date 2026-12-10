@@ -1,4 +1,4 @@
-// Client-side exact verifier — a port of build/vendor/verify_exact.py.
+// Client-side exact verifier — a port of build/verify_exact.py.
 // All coordinates are decimal literals,
 // so scaling by 10^K (K = max decimal places) turns everything into BigInt
 // integer arithmetic: cross products, hull, shoelace and the tie test are

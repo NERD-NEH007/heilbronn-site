@@ -1,85 +1,45 @@
-"""Build orchestrator: ingest → derive → render → downloads → compress → check."""
+"""Build orchestrator: ingest → render → compress → check.
 
-import html.parser
-import pathlib
-import shutil
+ingest    data/sources + data/curated  ->  data/canonical (committed)
+render    data/canonical               ->  dist/ (pages, figures, downloads)
+compress  .gz and .br next to every text file in dist/
+check     internal links in dist/ resolve
+"""
+
 import sys
 import time
-import urllib.parse
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-DIST = ROOT / "dist"
+from .config import DIST_ROOT
 
-
-class LinkCollector(html.parser.HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.links = []
-
-    def handle_starttag(self, tag, attrs):
-        for k, v in attrs:
-            if k in ("href", "src") and v:
-                self.links.append(v)
-
-
-def check_links():
-    errors = []
-    for page in (DIST / "heilbronn").rglob("*.html"):
-        parser = LinkCollector()
-        try:
-            parser.feed(page.read_text())
-        except Exception as exc:
-            errors.append(f"{page}: HTML parse error: {exc}")
-            continue
-        for link in parser.links:
-            u = urllib.parse.urlparse(link)
-            if u.scheme in ("http", "https", "data") or link.startswith("#"):
-                continue
-            path = u.path
-            if path.startswith("/"):
-                target = DIST / path.lstrip("/")
-            else:
-                target = page.parent / path
-            if path.endswith("/"):
-                target = target / "index.html"
-            if not target.exists():
-                errors.append(f"{page.relative_to(DIST)}: broken link {link}")
-    return errors
+STAGES = ("ingest", "render", "compress", "check")
 
 
 def run(stages=None):
     t0 = time.time()
-    stages = stages or ["ingest", "render", "downloads", "compress", "check"]
+    stages = stages or STAGES
 
     if "ingest" in stages:
         from .ingest import ingest
         ingest()
 
-    docs = env = assets = None
     if "render" in stages:
-        if DIST.exists():
-            shutil.rmtree(DIST)
-        from .render_pages import render
-        docs, _, assets, env = render()
-
-    if "downloads" in stages:
-        from .downloads import write_downloads
-        from .render_pages import load_docs, render_extra, make_env, hash_assets
-        values_name = write_downloads(docs or load_docs())
-        if env is None:
-            env, assets = make_env(), hash_assets()
-        render_extra(env, assets, values_name)
+        from .pages import render
+        render()
 
     if "compress" in stages:
         from .compress import compress_all
-        n = compress_all()
-        print(f"precompressed {n} files (.gz + .br)")
+        print(f"precompressed {compress_all()} files (.gz + .br)")
 
     if "check" in stages:
-        errors = check_links()
+        from .check import broken_links
+        errors = broken_links()
         for e in errors:
             print("CHECK:", e, file=sys.stderr)
         if errors:
             sys.exit(f"{len(errors)} check failure(s)")
 
-    print(f"build ok in {time.time() - t0:.1f}s -> {DIST}")
+    if set(stages) >= {"render", "compress"}:
+        from .cache import prune
+        prune()
+
+    print(f"build ok in {time.time() - t0:.1f}s -> {DIST_ROOT}")

@@ -3,16 +3,13 @@
 "1/pi"), so comparisons between circle configurations remain exact."""
 
 import math
-import pathlib
-import sys
 from fractions import Fraction
 
 from build.derive import detect_symmetry
-from build.vendor.verify_exact import PI, verify
+from build.sources import exact_constructions
+from build.verify_exact import PI, verify
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "data" / "sources" / "exact"))
-import constructions  # noqa: E402
+constructions = exact_constructions()
 
 
 def pts(c):
