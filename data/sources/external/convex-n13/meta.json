@@ -1,5 +1,5 @@
 {
- "ref": "spiralulam heilbronn_square/csearch pipeline, ruin-and-recreate sweep 2026-08-25",
- "credit": "Nathan Sudermann-Merx, August 2026",
- "note": "stress-weighted ruin and recreate at fixed n. Improves the AlphaEvolve coordinates by 1.03e-5 relative, which is below the resolution of the displayed value"
+ "ref": "Ethan Hendren, Thirteen points and their convex hull, Appendix C (https://doi.org/10.5281/zenodo.25130969). Verification package, record.py (https://doi.org/10.5281/zenodo.25131280).",
+ "credit": "David Cantrell, June 2007",
+ "note": "Ethan Hendren (December 2026) refined the coordinates supplied by Nathan Sudermann-Merx (spiralulam) for David Cantrell’s June 2007 arrangement to 30 decimal places, keeping the same labels and fixing points 0, 1 and 7."
 }
