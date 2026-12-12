@@ -244,6 +244,18 @@
    "url": "https://doi.org/10.5281/zenodo.24865651",
    "title": "E. Hendren, Ten points in a disk: a proof of optimality for Heilbronn's problem, Zenodo (December 2026)"
   },
+  "hendren-2026-convex13": {
+   "kind": "doi",
+   "id": "10.5281/zenodo.25130969",
+   "url": "https://doi.org/10.5281/zenodo.25130969",
+   "title": "E. Hendren, Thirteen points and their convex hull: A sharp bound and affine uniqueness for Heilbronn's triangle problem, Zenodo (December 2026)"
+  },
+  "hendren-2026-convex13-data": {
+   "kind": "doi",
+   "id": "10.5281/zenodo.25131280",
+   "url": "https://doi.org/10.5281/zenodo.25131280",
+   "title": "E. Hendren, Verification package for \"Thirteen points and their convex hull: A sharp bound and affine uniqueness for Heilbronn's triangle problem\", Zenodo dataset (December 2026)"
+  },
   "hendren-2026-convex9": {
    "kind": "doi",
    "id": "10.5281/zenodo.24868606",
@@ -348,7 +360,9 @@
    "dress-yang-zeng-1995"
   ],
   "convex/13": [
-   "alphaevolve-2025"
+   "alphaevolve-2025",
+   "hendren-2026-convex13",
+   "hendren-2026-convex13-data"
   ],
   "convex/14": [
    "alphaevolve-2025"
@@ -479,6 +493,7 @@
   "circle/9": "hendren-2026-disk9",
   "circle/10": "hendren-2026-disk10",
   "circle/4": "hendren-2026-disk8",
+  "convex/13": "hendren-2026-convex13",
   "convex/9": "hendren-2026-convex9",
   "convex/10": "hendren-2026-convex10",
   "convex/11": "hendren-2026-convex11",
