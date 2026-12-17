@@ -1,5 +1,5 @@
 {
- "ref": "Computer search, December 2026: derived from a new Circle n=68 configuration (four inner points removed from the D12 n=72 record, then elite-pool ruin-and-recreate with exact per-cell LP reinsertion and trust-region SLP), polished by mixed-precision KKT Newton",
- "credit": "Tommy, December 2026",
- "note": "Obtained by inserting one point into a new Circle n=68 configuration at the best position of its sign cell (exact LP) and re-optimizing with trust-region sequential linear programming in the unit disk; polished to 100 digits with Newton's method on the KKT system, then truncated toward zero to 30 decimals and verified exactly."
+ "ref": "Computational search (discovery lab), github.com/NERD-NEH007/heilbronn-discovery-lab",
+ "credit": "Ethan Hendren, December 2026",
+ "note": "New configuration from computational search with exact verification; coordinates truncated toward zero to 30 decimals."
 }
