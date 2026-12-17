@@ -1,5 +1,5 @@
 {
  "ref": "Nathan Sudermann-Merx search campaign, December 2026: stress-weighted ruin-and-recreate in the disk (boundary points parametrised by angle), soft-min basin hopping, trust-region SLP polish",
  "credit": "Nathan Sudermann-Merx, December 2026",
- "note": "Found by ruin-and-recreate / basin-hopping search; coordinates are the SLP-polished double-precision optimum, truncated toward zero (20 decimals) and checked exactly inside the disk."
+ "note": "Found by ruin-and-recreate / basin-hopping search; coordinates are the SLP-polished double-precision optimum, truncated toward zero (20 decimals) and checked exactly inside the disk. Refined by Ethan Hendren, December 2026: exact refinement of this configuration (+0.2821 %), computational search with exact verification; coordinates truncated toward zero to 30 decimals; github.com/NERD-NEH007/heilbronn-discovery-lab."
 }
