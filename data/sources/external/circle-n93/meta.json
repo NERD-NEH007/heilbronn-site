@@ -1,5 +1,5 @@
 {
- "ref": "Junsik Back (Seoul National University), https://swann.kr \u2014 neighbor-record transfer, ruin-and-recreate search, and normalized trust-region LP polish",
+ "ref": "Junsik Back (Seoul National University), https://swann.kr \u00e2\u20ac\u201d neighbor-record transfer, ruin-and-recreate search, and normalized trust-region LP polish",
  "credit": "Junsik Back (Seoul National University), December 2026",
- "note": "Found by neighbor-record transfer (n+1 record minus its weakest point, or n-1 record plus a best-spot point) followed by ruin-and-recreate basin hopping and normalized trust-region LP polish in double precision; coordinates truncated toward zero to 30 decimals."
+ "note": "Found by neighbor-record transfer (n+1 record minus its weakest point, or n-1 record plus a best-spot point) followed by ruin-and-recreate basin hopping and normalized trust-region LP polish in double precision; coordinates truncated toward zero to 30 decimals. Refined by Ethan Hendren, December 2026: exact refinement of this configuration (+0.3697 %), computational search with exact verification; coordinates truncated toward zero to 30 decimals; github.com/NERD-NEH007/heilbronn-discovery-lab."
 }

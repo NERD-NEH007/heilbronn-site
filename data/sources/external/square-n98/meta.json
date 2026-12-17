@@ -1,5 +1,5 @@
 {
-  "ref": "Ryzen numerical search, seed 11286224311807297450, trial 36989, local from elite",
-  "credit": "Henri Roeck, December 2026",
-  "note": "Found by successive linear programming with point-set search moves in the unit square."
+ "ref": "Ryzen numerical search, seed 11286224311807297450, trial 36989, local from elite",
+ "credit": "Henri Roeck, December 2026",
+ "note": "Found by successive linear programming with point-set search moves in the unit square. Refined by Ethan Hendren, December 2026: exact refinement of this configuration (+0.4802 %), computational search with exact verification; coordinates truncated toward zero to 30 decimals; github.com/NERD-NEH007/heilbronn-discovery-lab."
 }

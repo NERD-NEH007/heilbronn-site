@@ -1,5 +1,5 @@
 {
  "ref": "https://github.com/John-Colvin/By-The-Numbers/blob/main/Results/37-Disk87.lean",
  "credit": "John Colvin, December 2026",
- "note": "AI-assisted search using single-point deletion from the 88-point configuration of Nathan Sudermann-Merx and Ethan Hendren, followed by successive linear programming."
+ "note": "AI-assisted search using single-point deletion from the 88-point configuration of Nathan Sudermann-Merx and Ethan Hendren, followed by successive linear programming. Refined by Ethan Hendren, December 2026: exact refinement of this configuration (+1.0e-07 %), computational search with exact verification; coordinates truncated toward zero to 30 decimals; github.com/NERD-NEH007/heilbronn-discovery-lab."
 }
